@@ -1,0 +1,99 @@
+.deckCard {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.deckCard:hover,
+.deckCard.hovered {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  border-color: #667eea;
+  transform: translateY(-2px);
+}
+
+.deckHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.deckTitle {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+  flex: 1;
+}
+
+.badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.badge.public {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.badge.private {
+  background-color: #fff3e0;
+  color: #e65100;
+}
+
+.deckDescription {
+  font-size: 14px;
+  color: #666;
+  margin: 0 0 12px 0;
+  line-height: 1.5;
+}
+
+.deckFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+}
+
+.deckId {
+  font-size: 12px;
+  color: #999;
+}
+
+.selectButton {
+  padding: 6px 16px;
+  background-color: #667eea;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.selectButton:hover {
+  background-color: #5568d3;
+}
+
+@media (max-width: 600px) {
+  .deckCard {
+    padding: 12px;
+  }
+
+  .deckTitle {
+    font-size: 18px;
+  }
+
+  .deckDescription {
+    font-size: 13px;
+  }
+}
