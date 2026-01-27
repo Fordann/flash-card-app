@@ -1,17 +1,10 @@
 import { useState } from 'react'
 import styles from '../style/Deck.module.css'
-
-export interface DeckData {
-  id: number
-  name: string
-  description?: string | null
-  is_public: boolean
-  user_id: number
-}
+import type { DeckType } from '../types/deck'
 
 interface DeckProps {
-  deck: DeckData
-  onSelect?: (deck: DeckData) => void
+  deck: DeckType
+  onSelect?: (deck: DeckType) => void
 }
 
 export default function Deck({ deck, onSelect }: DeckProps) {

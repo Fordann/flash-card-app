@@ -1,30 +1,15 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import Deck from './Deck'
-import type { DeckData } from './Deck'
 import styles from '../style/DeckList.module.css'
+import { useGetDecksQuery } from '../store/api/decksApi'
+import type { DeckType } from '../types/deck'
 
 export default function DeckList() {
-  const [decks, setDecks] = useState<DeckData[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
-  const [selectedDeck, setSelectedDeck] = useState<DeckData | null>(null)
+  const { data: decks, isLoading, error} = useGetDecksQuery();
+  const [selectedDeck, setSelectedDeck] = useState<DeckType | null>(null)
 
-  useEffect(() => {
-    const fetchDecks = async () => {
-      try {
-        const res = await fetch('http://localhost:8000/decks/')
-        if (!res.ok) throw new Error('Failed to fetch decks')
-        const data = await res.json()
-        setDecks(data)
-      } catch (err) {
-        setError('Error fetching decks: ' + (err instanceof Error ? err.message : String(err)))
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    fetchDecks()
-  }, [])
+  if (isLoading) return <div className={styles.loading}>Loading</div>
+  if (error) return <div>Error loading decks</div>
 
   return (
     <div className={styles.container}>
@@ -35,16 +20,14 @@ export default function DeckList() {
 
       {error && <div className={styles.error}>{error}</div>}
 
-      {loading ? (
-        <div className={styles.loading}>Chargement des decks...</div>
-      ) : decks.length === 0 ? (
+      {decks?.length === 0 ? (
         <div className={styles.empty}>
-          <p>Aucun deck disponible</p>
-          <p className={styles.emptySubtext}>Créez un nouveau deck pour commencer</p>
+          <p>No decks available</p>
+          <p className={styles.emptySubtext}>Create a new deck to start</p>
         </div>
       ) : (
         <div className={styles.deckGrid}>
-          {decks.map((deck) => (
+          {decks?.map((deck) => (
             <Deck
               key={deck.id}
               deck={deck}

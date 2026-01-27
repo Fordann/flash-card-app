@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, APIRouter
 from fastapi.middleware.cors import CORSMiddleware
 from api.routes.cards import router as cards_router
 from api.routes.users import router as users_router
@@ -17,13 +17,17 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(users_router)
-app.include_router(decks_router)
-app.include_router(notes_router)
-app.include_router(cards_router)
-app.include_router(tags_router)
-app.include_router(progress_router)
-app.include_router(review_logs_router)
+api_router = APIRouter(prefix='/api')
+
+api_router.include_router(users_router)
+api_router.include_router(decks_router)
+api_router.include_router(notes_router)
+api_router.include_router(cards_router)
+api_router.include_router(tags_router)
+api_router.include_router(progress_router)
+api_router.include_router(review_logs_router)
+
+app.include_router(api_router)
 
 if __name__ == "__main__":
     import uvicorn
