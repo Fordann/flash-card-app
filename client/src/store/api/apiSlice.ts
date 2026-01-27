@@ -5,6 +5,6 @@ export const apiSlice = createApi({
     baseQuery: fetchBaseQuery({
         baseUrl: 'http://localhost:8000/api'
     }),
-    tagTypes: ['Decks', 'Cards'],
+    tagTypes: ['Decks', 'Cards', 'Notes', 'Progress', 'ReviewLogs', 'Tags', 'Users'],
     endpoints: () => ({}),
 });

@@ -1,0 +1,56 @@
+import { apiSlice } from "./apiSlice";
+import type { CardType, CreateCardType, UpdateCardType } from "../../types/card";
+
+export const cardsApi = apiSlice.injectEndpoints({
+    endpoints: (builder) => ({
+        getCards: builder.query<CardType[], void>({
+            query: () => "/cards",
+            providesTags: ["Cards"],
+        }),
+        createCardFromSingleWord: builder.mutation<CardType, string>({
+            query: (input) => ({
+                url: "/cards/single_word",
+                method: "POST",
+                body: input,
+            }),
+            invalidatesTags: ["Cards"],
+        }),
+        createCardFromContent: builder.mutation<CardType, CreateCardType>({
+            query: (card) => ({
+                url: "/cards/all_content",
+                method: "POST",
+                body: card,
+            }),
+            invalidatesTags: ["Cards"],
+        }),
+        updateCard: builder.mutation<CardType, { id: string, data: UpdateCardType }>({
+            query: ({ id, data }) => ({
+                url: `/cards/${id}`,
+                method: "PATCH",
+                body: data,
+            }),
+            invalidatesTags: (result, error, { id }) => [
+                "Cards",
+                { type: "Cards", id },
+            ],
+        }),
+        deleteCard: builder.mutation<void, string>({
+            query: (id) => ({
+                url: `/cards/${id}`,
+                method: "DELETE",
+            }),
+            invalidatesTags: (result, error, id) => [
+                "Cards",
+                { type: "Cards", id },
+            ],
+        }),
+    }),
+});
+
+export const {
+    useGetCardsQuery,
+    useCreateCardFromSingleWordMutation,
+    useCreateCardFromContentMutation,
+    useUpdateCardMutation,
+    useDeleteCardMutation,
+} = cardsApi;

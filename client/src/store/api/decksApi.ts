@@ -7,6 +7,10 @@ export const decksApi = apiSlice.injectEndpoints({
             query: () => '/decks',
             providesTags: ['Decks'],
         }),
+        getUserDecks: builder.query<DeckType[], string>({
+            query: (userId) => `/decks/user/${userId}`,
+            providesTags: ['Decks'],
+        }),
         getDeck: builder.query<DeckType, string>({
             query: (id) => `/decks/${id}`,
             providesTags: (result, error, id) => [{ type: 'Decks', id}],
@@ -22,7 +26,7 @@ export const decksApi = apiSlice.injectEndpoints({
         updateDeck: builder.mutation<DeckType, { id: string, data: UpdateDeckType}>({
             query: ( {id, data}) => ({
                 url: `/decks/${id}`,
-                method: 'PUT',
+                method: 'PATCH',
                 body: data,
             }),
             invalidatesTags: (result, error, {id}) => [
@@ -45,6 +49,7 @@ export const decksApi = apiSlice.injectEndpoints({
 
 export const {
     useGetDecksQuery,
+    useGetUserDecksQuery,
     useGetDeckQuery,
     useCreateDeckMutation,
     useUpdateDeckMutation,

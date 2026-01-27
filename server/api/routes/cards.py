@@ -34,7 +34,7 @@ async def update_card(input: CardUpdate, db: Session = Depends(get_db)) -> CardR
     return card
 
 
-@router.delete("/cards/{card_id}", status_code=204)
+@router.delete("/{card_id}", status_code=204)
 def delete(card_id: int, db: Session = Depends(get_db)):
     if not delete_card(card_id, db):
         raise HTTPException(404, detail="Card not found")
