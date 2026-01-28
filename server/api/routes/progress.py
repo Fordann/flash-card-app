@@ -25,7 +25,7 @@ def list_progress(db: Session = Depends(get_db)) -> list[ProgressResponse]:
 
 
 @router.get("/card/{card_id}", response_model=ProgressResponse)
-def get_progress_by_card_route(card_id: int, db: Session = Depends(get_db)) -> ProgressResponse:
+def get_progress_by_card_route(card_id: str, db: Session = Depends(get_db)) -> ProgressResponse:
     progress = get_progress_by_card(card_id, db)
     if not progress:
         raise HTTPException(status_code=404, detail="Progress not found")
@@ -33,7 +33,7 @@ def get_progress_by_card_route(card_id: int, db: Session = Depends(get_db)) -> P
 
 
 @router.get("/{progress_id}", response_model=ProgressResponse)
-def get_progress(progress_id: int, db: Session = Depends(get_db)) -> ProgressResponse:
+def get_progress(progress_id: str, db: Session = Depends(get_db)) -> ProgressResponse:
     progress = get_progress_by_id(progress_id, db)
     if not progress:
         raise HTTPException(status_code=404, detail="Progress not found")
@@ -41,7 +41,7 @@ def get_progress(progress_id: int, db: Session = Depends(get_db)) -> ProgressRes
 
 
 @router.patch("/{progress_id}", response_model=ProgressResponse)
-def update_progress_route(progress_id: int, input: ProgressUpdate, db: Session = Depends(get_db)) -> ProgressResponse:
+def update_progress_route(progress_id: str, input: ProgressUpdate, db: Session = Depends(get_db)) -> ProgressResponse:
     progress = update_progress(progress_id, input, db)
     if not progress:
         raise HTTPException(status_code=404, detail="Progress not found")
@@ -49,6 +49,6 @@ def update_progress_route(progress_id: int, input: ProgressUpdate, db: Session =
 
 
 @router.delete("/{progress_id}", status_code=204)
-def delete_progress_route(progress_id: int, db: Session = Depends(get_db)):
+def delete_progress_route(progress_id: str, db: Session = Depends(get_db)):
     if not delete_progress(progress_id, db):
         raise HTTPException(status_code=404, detail="Progress not found")

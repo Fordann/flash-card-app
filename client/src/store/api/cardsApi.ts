@@ -1,5 +1,5 @@
 import { apiSlice } from "./apiSlice";
-import type { CardType, CreateCardType, UpdateCardType } from "../../types/card";
+import type { CardType, CreateCardFromContentType, CreateCardFromNoteType, UpdateCardType } from "../../types/card";
 
 export const cardsApi = apiSlice.injectEndpoints({
     endpoints: (builder) => ({
@@ -15,7 +15,7 @@ export const cardsApi = apiSlice.injectEndpoints({
             }),
             invalidatesTags: ["Cards"],
         }),
-        createCardFromContent: builder.mutation<CardType, CreateCardType>({
+        createCardFromContent: builder.mutation<CardType, CreateCardFromContentType>({
             query: (card) => ({
                 url: "/cards/all_content",
                 method: "POST",

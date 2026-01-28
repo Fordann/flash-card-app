@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, Session
 from database.base import Base
-import database.models 
+from database.models import Card, CardTag, Deck, Note, Progress, ReviewLog, Tag
 
 load_dotenv()
 

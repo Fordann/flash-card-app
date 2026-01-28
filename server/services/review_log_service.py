@@ -17,7 +17,7 @@ def create_review_log(input: ReviewLogCreate, db: Session) -> ReviewLog:
     return review_log
 
 
-def get_review_log_by_id(review_log_id: int, db: Session) -> ReviewLog:
+def get_review_log_by_id(review_log_id: str, db: Session) -> ReviewLog:
     return db.get(ReviewLog, review_log_id)
 
 
@@ -27,13 +27,13 @@ def get_all_review_logs(db: Session) -> list[ReviewLogResponse]:
     return [ReviewLogResponse.model_validate(log) for log in logs]
 
 
-def get_card_review_logs(card_id: int, db: Session) -> list[ReviewLogResponse]:
+def get_card_review_logs(card_id: str, db: Session) -> list[ReviewLogResponse]:
     stmt = select(ReviewLog).where(ReviewLog.card_id == card_id)
     logs = db.scalars(stmt).all()
     return [ReviewLogResponse.model_validate(log) for log in logs]
 
 
-def update_review_log(review_log_id: int, input: ReviewLogUpdate, db: Session) -> ReviewLog:
+def update_review_log(review_log_id: str, input: ReviewLogUpdate, db: Session) -> ReviewLog:
     review_log = db.get(ReviewLog, review_log_id)
 
     if not review_log:
@@ -47,7 +47,7 @@ def update_review_log(review_log_id: int, input: ReviewLogUpdate, db: Session) -
     return review_log
     
 
-def delete_review_log(review_log_id: int, db: Session) -> bool:
+def delete_review_log(review_log_id: str, db: Session) -> bool:
     review_log = db.get(ReviewLog, review_log_id)
 
     if not review_log:

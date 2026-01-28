@@ -6,7 +6,7 @@ const MainLayout = () => {
   return (
     <Box sx={{ display: 'flex', minHeight: '100vh'}}>
       <NavBar />
-      <Box component="main" sx={{ flexGrow: 1, backgroundColor: '#cb2525' }}>
+      <Box component="main" sx={{ flexGrow: 1, bgcolor: 'background.default' }}>
         <Outlet />
       </Box>
     </Box>

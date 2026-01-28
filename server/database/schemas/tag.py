@@ -16,6 +16,6 @@ class TagUpdate(BaseModel):
 
 
 class TagResponse(TagBase):
-    id: int
-    
+    id: str
+
     model_config = ConfigDict(from_attributes=True)

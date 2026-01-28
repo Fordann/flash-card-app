@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 from datetime import datetime
 
-from sqlalchemy import ForeignKey, CheckConstraint
+from sqlalchemy import ForeignKey, CheckConstraint, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from database.base import Base, TimestampMixin
 
@@ -16,7 +16,7 @@ class ReviewLog(Base, TimestampMixin):
         CheckConstraint("rating >= 1 AND rating <= 4", name="rating_range"),
     )
 
-    card_id: Mapped[int] = mapped_column(ForeignKey("card.id"))
+    card_id: Mapped[str] = mapped_column(String(36), ForeignKey("card.id"))
     rating: Mapped[int] = mapped_column()  # 1-4
     review_date: Mapped[datetime] = mapped_column()
     time_spent_ms: Mapped[int] = mapped_column()

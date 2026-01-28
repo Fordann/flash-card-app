@@ -11,12 +11,12 @@ if TYPE_CHECKING:
 class Deck(Base, TimestampMixin):
     __tablename__ = "deck"
 
-    user_id: Mapped[int] = mapped_column(ForeignKey("user.id"))
+    #user_id: Mapped[int] = mapped_column(ForeignKey("user.id"))
     name: Mapped[str] = mapped_column()
     description: Mapped[str | None] = mapped_column()
     is_public: Mapped[bool] = mapped_column(default=False)
     
-    user: Mapped[User] = relationship(back_populates="decks")
+    #user: Mapped[User] = relationship(back_populates="decks")
     notes: Mapped[list[Note]] = relationship(back_populates="deck")
 
     def __repr__(self) -> str:

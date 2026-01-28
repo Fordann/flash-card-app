@@ -18,7 +18,7 @@ def create_user(input: UserCreate, db: Session) -> User:
     return user
 
 
-def get_user_by_id(user_id: int, db: Session) -> User:
+def get_user_by_id(user_id: str, db: Session) -> User:
     return db.get(User, user_id)
 
 
@@ -28,7 +28,7 @@ def get_all_users(db: Session) -> list[UserResponse]:
     return [UserResponse.model_validate(user) for user in users]
 
 
-def update_user(user_id: int, input: UserUpdate, db: Session) -> User:
+def update_user(user_id: str, input: UserUpdate, db: Session) -> User:
     user = db.get(User, user_id)
 
     if not user:
@@ -42,7 +42,7 @@ def update_user(user_id: int, input: UserUpdate, db: Session) -> User:
     return user
     
 
-def delete_user(user_id: int, db: Session) -> bool:
+def delete_user(user_id: str, db: Session) -> bool:
     user = db.get(User, user_id)
 
     if not user:

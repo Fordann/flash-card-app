@@ -16,7 +16,7 @@ class CardContent(BaseModel):
     model_config = {"from_attributes": True}
 
 
-def generate_card_content_from_word(input_word: str) -> CardContent:
+def create_card_AI_generated(input_word: str) -> CardContent:
     prompt = basic_prompt(input_word)
     message = client.messages.create(
         model="claude-sonnet-4-5",
@@ -30,6 +30,5 @@ def generate_card_content_from_word(input_word: str) -> CardContent:
     response = message.content[0].text
     clean = response.strip().removeprefix("```json").removesuffix("```").strip()
     
-    # Convertir en dict puis valider
     data = json.loads(clean)
     return CardContent.model_validate(data)

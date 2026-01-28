@@ -61,8 +61,8 @@ const NavBar = () => {
         '& .MuiDrawer-paper': {
           width: drawerWidth,
           boxSizing: 'border-box',
-          backgroundColor: '#1e1e1e',
-          color: '#9e9e9e',
+          bgcolor: 'background.paper',
+          color: 'text.secondary',
           borderRight: 'none',
         },
       }}
@@ -78,21 +78,21 @@ const NavBar = () => {
               input: {
                 startAdornment: (
                   <InputAdornment position="start">
-                    <SearchIcon sx={{ color: '#6e6e6e' }} />
+                    <SearchIcon sx={{ color: 'text.disabled' }} />
                   </InputAdornment>
                 ),
                 endAdornment: (
                   <InputAdornment position="end">
-                    <Typography variant="caption" sx={{ color: '#6e6e6e' }}>
+                    <Typography variant="caption" sx={{ color: 'text.disabled' }}>
                       ⌘ K
                     </Typography>
                   </InputAdornment>
                 ),
                 sx: {
-                  backgroundColor: '#2a2a2a',
+                  bgcolor: 'action.hover',
                   borderRadius: '8px',
                   '& fieldset': { border: 'none' },
-                  '& input': { color: '#9e9e9e' },
+                  '& input': { color: 'text.secondary' },
                 },
               },
             }}
@@ -108,13 +108,13 @@ const NavBar = () => {
                 sx={{
                   px: 2,
                   py: 1.5,
-                  backgroundColor: isActive(item.path) ? '#2a2a2a' : 'transparent',
+                  bgcolor: isActive(item.path) ? 'action.selected' : 'transparent',
                   '&:hover': {
-                    backgroundColor: '#2a2a2a',
+                    bgcolor: 'action.hover',
                   },
                 }}
               >
-                <ListItemIcon sx={{ color: isActive(item.path) ? '#ffffff' : '#6e6e6e', minWidth: 40 }}>
+                <ListItemIcon sx={{ color: isActive(item.path) ? 'text.primary' : 'text.disabled', minWidth: 40 }}>
                   {item.icon}
                 </ListItemIcon>
                 <ListItemText
@@ -122,7 +122,7 @@ const NavBar = () => {
                   slotProps={{
                     primary: {
                       sx: {
-                        color: isActive(item.path) ? '#ffffff' : '#9e9e9e',
+                        color: isActive(item.path) ? 'text.primary' : 'text.secondary',
                         fontWeight: isActive(item.path) ? 600 : 400,
                       },
                     },
@@ -139,7 +139,7 @@ const NavBar = () => {
             variant="overline"
             sx={{
               px: 2,
-              color: '#6e6e6e',
+              color: 'text.disabled',
               fontWeight: 600,
               fontSize: '0.7rem',
               letterSpacing: '0.1em',
@@ -155,23 +155,23 @@ const NavBar = () => {
                   sx={{
                     px: 2,
                     py: 1.5,
-                    backgroundColor: isActive(item.path) ? '#2a2a2a' : 'transparent',
+                    bgcolor: isActive(item.path) ? 'action.selected' : 'transparent',
                     '&:hover': {
-                      backgroundColor: '#2a2a2a',
+                      bgcolor: 'action.hover',
                     },
                   }}
                 >
                   {item.hasChevron && (
-                    <ChevronRightIcon sx={{ color: '#6e6e6e', fontSize: '1.2rem', mr: 0.5 }} />
+                    <ChevronRightIcon sx={{ color: 'text.disabled', fontSize: '1.2rem', mr: 0.5 }} />
                   )}
-                  <ListItemIcon sx={{ color: isActive(item.path) ? '#ffffff' : '#6e6e6e', minWidth: 40 }}>
+                  <ListItemIcon sx={{ color: isActive(item.path) ? 'text.primary' : 'text.disabled', minWidth: 40 }}>
                     {item.icon}
                   </ListItemIcon>
                   <ListItemText
                     primary={item.text}
                     primaryTypographyProps={{
                       sx: {
-                        color: isActive(item.path) ? '#ffffff' : '#9e9e9e',
+                        color: isActive(item.path) ? 'text.primary' : 'text.secondary',
                         fontWeight: isActive(item.path) ? 600 : 400,
                       },
                     }}
@@ -194,13 +194,13 @@ const NavBar = () => {
                 sx={{
                   px: 2,
                   py: 1.5,
-                  backgroundColor: isActive(item.path) ? '#2a2a2a' : 'transparent',
+                  bgcolor: isActive(item.path) ? 'action.selected' : 'transparent',
                   '&:hover': {
-                    backgroundColor: '#2a2a2a',
+                    bgcolor: 'action.hover',
                   },
                 }}
               >
-                <ListItemIcon sx={{ color: isActive(item.path) ? '#ffffff' : '#6e6e6e', minWidth: 40 }}>
+                <ListItemIcon sx={{ color: isActive(item.path) ? 'text.primary' : 'text.disabled', minWidth: 40 }}>
                   {item.icon}
                 </ListItemIcon>
                 <ListItemText
@@ -208,7 +208,7 @@ const NavBar = () => {
                   slotProps={{
                     primary: {
                       sx: {
-                        color: isActive(item.path) ? '#ffffff' : '#9e9e9e',
+                        color: isActive(item.path) ? 'text.primary' : 'text.secondary',
                         fontWeight: isActive(item.path) ? 600 : 400,
                       },
                     },

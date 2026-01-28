@@ -17,8 +17,8 @@ class User(Base, TimestampMixin):
     daily_goal: Mapped[int] = mapped_column(default=20)
     streak: Mapped[int] = mapped_column(default=0)
 
-    decks: Mapped[list[Deck]] = relationship(back_populates="user")
-    cards: Mapped[list[Card]] = relationship(back_populates="user")
+    #decks: Mapped[list[Deck]] = relationship(back_populates="user")
+    #cards: Mapped[list[Card]] = relationship(back_populates="user")
 
     def __repr__(self) -> str:
         return f"{super().__repr__()}, username={self.username!r}, email={self.email!r}, streak={self.streak!r})>"

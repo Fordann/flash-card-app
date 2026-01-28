@@ -10,7 +10,7 @@ class ProgressBase(BaseModel):
 
 
 class ProgressCreate(ProgressBase):
-    card_id: int
+    card_id: str
 
 
 class ProgressUpdate(BaseModel):
@@ -21,7 +21,7 @@ class ProgressUpdate(BaseModel):
 
 
 class ProgressResponse(ProgressBase):
-    id: int
-    card_id: int
-    
+    id: str
+    card_id: str
+
     model_config = ConfigDict(from_attributes=True)

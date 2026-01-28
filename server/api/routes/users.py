@@ -24,7 +24,7 @@ def list_users(db: Session = Depends(get_db)) -> list[UserResponse]:
 
 
 @router.get("/{user_id}", response_model=UserResponse)
-def get_user(user_id: int, db: Session = Depends(get_db)) -> UserResponse:
+def get_user(user_id: str, db: Session = Depends(get_db)) -> UserResponse:
     user = get_user_by_id(user_id, db)
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
@@ -32,7 +32,7 @@ def get_user(user_id: int, db: Session = Depends(get_db)) -> UserResponse:
 
 
 @router.patch("/{user_id}", response_model=UserResponse)
-def update_user_route(user_id: int, input: UserUpdate, db: Session = Depends(get_db)) -> UserResponse:
+def update_user_route(user_id: str, input: UserUpdate, db: Session = Depends(get_db)) -> UserResponse:
     user = update_user(user_id, input, db)
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
@@ -40,6 +40,6 @@ def update_user_route(user_id: int, input: UserUpdate, db: Session = Depends(get
 
 
 @router.delete("/{user_id}", status_code=204)
-def delete_user_route(user_id: int, db: Session = Depends(get_db)):
+def delete_user_route(user_id: str, db: Session = Depends(get_db)):
     if not delete_user(user_id, db):
         raise HTTPException(status_code=404, detail="User not found")

@@ -1,15 +1,19 @@
 from pydantic import BaseModel, ConfigDict
 
+class NoteContent(BaseModel):
+    front: str
+    back: str
+
 
 class NoteBase(BaseModel):
-    content: dict
+    content: NoteContent
     hint: str | None = None
     media_url_front: str | None = None
     media_url_back: str | None = None
 
 
 class NoteCreate(NoteBase):
-    deck_id: int
+    deck_id: str
 
 
 class NoteUpdate(BaseModel):
@@ -20,7 +24,7 @@ class NoteUpdate(BaseModel):
 
 
 class NoteResponse(NoteBase):
-    id: int
-    deck_id: int
-    
+    id: str
+    deck_id: str
+
     model_config = ConfigDict(from_attributes=True)

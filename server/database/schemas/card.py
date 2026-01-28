@@ -1,14 +1,20 @@
 from pydantic import BaseModel, ConfigDict
 from database.enums import DirectionEnum, StatusEnum
+from database.schemas.note import NoteContent
 
 class CardBase(BaseModel):
-    direction: DirectionEnum
+    direction: DirectionEnum = DirectionEnum.F_TO_B
     status: StatusEnum = StatusEnum.NEW
 
 
-class CardCreate(CardBase):
-    note_id: int
-    user_id: int
+class CardCreateFromNote(CardBase):
+    note_id: str
+    #user_id: str
+
+
+class CardCreateFromContent(CardBase):
+    content: NoteContent
+    deck_id: str
 
 
 class CardUpdate(BaseModel):  
@@ -17,8 +23,8 @@ class CardUpdate(BaseModel):
 
 
 class CardResponse(CardBase):
-    id: int
-    note_id: int
-    user_id: int
-    
+    id: str
+    note_id: str
+    #user_id: str
+
     model_config = ConfigDict(from_attributes=True)

@@ -7,16 +7,21 @@ export interface NoteType {
     media_url_back?: string,
 }
 
+export interface NoteContent {
+    front: string;
+    back: string;
+}
+
 export interface CreateNoteType {
     deck_id: string,
-    content: Record<string, unknown>,
+    content: NoteContent,
     hint?: string,
     media_url_front?: string,
     media_url_back?: string,
 }
 
 export interface UpdateNoteType {
-    content?: Record<string, unknown>,
+    content?: NoteContent,
     hint?: string,
     media_url_front?: string,
     media_url_back?: string,

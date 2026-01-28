@@ -1,7 +1,7 @@
 from fastapi import FastAPI, APIRouter
 from fastapi.middleware.cors import CORSMiddleware
 from api.routes.cards import router as cards_router
-from api.routes.users import router as users_router
+#from api.routes.users import router as users_router
 from api.routes.decks import router as decks_router
 from api.routes.notes import router as notes_router
 from api.routes.tags import router as tags_router
@@ -19,7 +19,7 @@ app.add_middleware(
 
 api_router = APIRouter(prefix='/api')
 
-api_router.include_router(users_router)
+#api_router.include_router(users_router)
 api_router.include_router(decks_router)
 api_router.include_router(notes_router)
 api_router.include_router(cards_router)

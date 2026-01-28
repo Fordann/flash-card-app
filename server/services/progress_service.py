@@ -18,7 +18,7 @@ def create_progress(input: ProgressCreate, db: Session) -> Progress:
     return progress
 
 
-def get_progress_by_id(progress_id: int, db: Session) -> Progress:
+def get_progress_by_id(progress_id: str, db: Session) -> Progress:
     return db.get(Progress, progress_id)
 
 
@@ -28,12 +28,12 @@ def get_all_progress(db: Session) -> list[ProgressResponse]:
     return [ProgressResponse.model_validate(p) for p in progress_list]
 
 
-def get_progress_by_card(card_id: int, db: Session) -> Progress:
+def get_progress_by_card(card_id: str, db: Session) -> Progress:
     stmt = select(Progress).where(Progress.card_id == card_id)
     return db.scalars(stmt).first()
 
 
-def update_progress(progress_id: int, input: ProgressUpdate, db: Session) -> Progress:
+def update_progress(progress_id: str, input: ProgressUpdate, db: Session) -> Progress:
     progress = db.get(Progress, progress_id)
 
     if not progress:
@@ -47,7 +47,7 @@ def update_progress(progress_id: int, input: ProgressUpdate, db: Session) -> Pro
     return progress
     
 
-def delete_progress(progress_id: int, db: Session) -> bool:
+def delete_progress(progress_id: str, db: Session) -> bool:
     progress = db.get(Progress, progress_id)
 
     if not progress:

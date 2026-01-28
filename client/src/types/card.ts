@@ -1,3 +1,5 @@
+import { type NoteContent } from "./note";
+
 export type CardDirection = "F_TO_B" | "B_TO_F";
 
 export type CardStatus = "NEW" | "LEARNING" | "REVIEW" | "LAPSED";
@@ -5,16 +7,22 @@ export type CardStatus = "NEW" | "LEARNING" | "REVIEW" | "LAPSED";
 export interface CardType {
     id: string,
     note_id: string,
-    user_id: string,
+    deck_id: string,
+    //user_id: string,
     direction: CardDirection,
     status: CardStatus,
 }
 
-export interface CreateCardType {
+export interface CreateCardFromContentType {
+    //user_id: string,
+    content: NoteContent,
+    deck_id: string,
+}
+
+export interface CreateCardFromNoteType {
     note_id: string,
-    user_id: string,
-    direction: CardDirection,
-    status?: CardStatus,
+    //user_id: string,
+    deck_id: string,
 }
 
 export interface UpdateCardType {

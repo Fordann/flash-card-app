@@ -18,7 +18,7 @@ def create_note(input: NoteCreate, db: Session) -> Note:
     return note
 
 
-def get_note_by_id(note_id: int, db: Session) -> Note:
+def get_note_by_id(note_id: str, db: Session) -> Note:
     return db.get(Note, note_id)
 
 
@@ -28,13 +28,13 @@ def get_all_notes(db: Session) -> list[NoteResponse]:
     return [NoteResponse.model_validate(note) for note in notes]
 
 
-def get_deck_notes(deck_id: int, db: Session) -> list[NoteResponse]:
+def get_deck_notes(deck_id: str, db: Session) -> list[NoteResponse]:
     stmt = select(Note).where(Note.deck_id == deck_id)
     notes = db.scalars(stmt).all()
     return [NoteResponse.model_validate(note) for note in notes]
 
 
-def update_note(note_id: int, input: NoteUpdate, db: Session) -> Note:
+def update_note(note_id: str, input: NoteUpdate, db: Session) -> Note:
     note = db.get(Note, note_id)
 
     if not note:
@@ -48,7 +48,7 @@ def update_note(note_id: int, input: NoteUpdate, db: Session) -> Note:
     return note
     
 
-def delete_note(note_id: int, db: Session) -> bool:
+def delete_note(note_id: str, db: Session) -> bool:
     note = db.get(Note, note_id)
 
     if not note:

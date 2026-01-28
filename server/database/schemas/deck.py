@@ -8,7 +8,8 @@ class DeckBase(BaseModel):
 
 
 class DeckCreate(DeckBase):
-    user_id: int
+    #user_id: int
+    pass
 
 
 class DeckUpdate(BaseModel):
@@ -18,7 +19,7 @@ class DeckUpdate(BaseModel):
 
 
 class DeckResponse(DeckBase):
-    id: int
-    user_id: int
-    
+    id: str
+    #user_id: str
+
     model_config = ConfigDict(from_attributes=True)

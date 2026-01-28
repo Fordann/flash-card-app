@@ -3,29 +3,50 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from database.models.Card import Card
-from database.schemas.card import CardCreate, CardUpdate, CardResponse
-from ai.claude import generate_card_content_from_word
+from database.schemas.card import CardCreateFromNote, CardUpdate, CardResponse, CardCreateFromContent
+from ai.claude import create_card_AI_generated
+from database.models.Note import Note
 
-def create_card_from_single_word(input: str, db: Session) -> Card:
-    # Note: Adapter selon votre schéma Card (note_id, user_id, direction, status)
-    content = generate_card_content_from_word(input)
+"""#TODO modifier le type de content pour match le type de note.content
+def create_card_AI_generated(input: str, db: Session) -> Card:
+    content = create_card_AI_generated(input)
+
+    note = Note(
+        ...
+    )
+    db.add(note)
+    db.flush()
+
     card = Card(
         note_id=1,  # TODO: À remplacer par une vraie note
-        user_id=1,  # TODO: À remplacer par le vrai user
-        direction="F_TO_B",
-        status="NEW"
+        #user_id=1, 
+    )
+    db.add(card)
+    db.commit()
+    db.refresh(card)
+    return card"""
+
+def create_card_from_note(input: CardCreateFromNote, db: Session) -> Card:
+    card = Card(
+        note_id=input.note_id,
+        #user_id=input.user_id,
     )
     db.add(card)
     db.commit()
     db.refresh(card)
     return card
 
-def create_card_from_content(input: CardCreate, db: Session) -> Card:
+def create_card_from_content(input: CardCreateFromContent, db: Session) -> Card:
+    note = Note(
+        deck_id=input.deck_id, #TODO
+        content=input.content.model_dump()
+    )
+    db.add(note)
+    db.flush()
+
     card = Card(
-        note_id=input.note_id,
-        user_id=input.user_id,
-        direction=input.direction,
-        status=input.status
+        note_id=note.id
+        #user_id=input.user_id,
     )
     db.add(card)
     db.commit()
@@ -37,7 +58,7 @@ def get_all_cards(db: Session) -> list[CardResponse]:
     cards = db.scalars(stmt).all()
     return [CardResponse.model_validate(card) for card in cards]
 
-def update_card(card_id: int, input: CardUpdate, db: Session) -> Card:
+def update_card(card_id: str, input: CardUpdate, db: Session) -> Card:
     card = db.get(Card, card_id)
 
     if not card:
@@ -50,7 +71,7 @@ def update_card(card_id: int, input: CardUpdate, db: Session) -> Card:
     db.refresh(card)
     return card
     
-def delete_card(card_id: int, db: Session):
+def delete_card(card_id: str, db: Session):
     card = db.get(Card, card_id)
 
     if not card:

@@ -15,7 +15,7 @@ def create_tag(input: TagCreate, db: Session) -> Tag:
     return tag
 
 
-def get_tag_by_id(tag_id: int, db: Session) -> Tag:
+def get_tag_by_id(tag_id: str, db: Session) -> Tag:
     return db.get(Tag, tag_id)
 
 
@@ -25,7 +25,7 @@ def get_all_tags(db: Session) -> list[TagResponse]:
     return [TagResponse.model_validate(tag) for tag in tags]
 
 
-def update_tag(tag_id: int, input: TagUpdate, db: Session) -> Tag:
+def update_tag(tag_id: str, input: TagUpdate, db: Session) -> Tag:
     tag = db.get(Tag, tag_id)
 
     if not tag:
@@ -39,7 +39,7 @@ def update_tag(tag_id: int, input: TagUpdate, db: Session) -> Tag:
     return tag
     
 
-def delete_tag(tag_id: int, db: Session) -> bool:
+def delete_tag(tag_id: str, db: Session) -> bool:
     tag = db.get(Tag, tag_id)
 
     if not tag:

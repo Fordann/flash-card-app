@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 from database.base import Base, TimestampMixin
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy import ForeignKey, Date
+from sqlalchemy import ForeignKey, Date, String
 from datetime import date
 
 if TYPE_CHECKING:
@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 class Progress(Base, TimestampMixin):
     __tablename__ = "progress"
 
-    card_id: Mapped[int] = mapped_column(ForeignKey("card.id"), unique=True)
+    card_id: Mapped[str] = mapped_column(String(36), ForeignKey("card.id"), unique=True)
     easiness_factor: Mapped[float] = mapped_column(default=0)
     interval: Mapped[int] = mapped_column(default=0)
     repetitions: Mapped[int] = mapped_column(default=0)

@@ -24,7 +24,7 @@ def list_tags(db: Session = Depends(get_db)) -> list[TagResponse]:
 
 
 @router.get("/{tag_id}", response_model=TagResponse)
-def get_tag(tag_id: int, db: Session = Depends(get_db)) -> TagResponse:
+def get_tag(tag_id: str, db: Session = Depends(get_db)) -> TagResponse:
     tag = get_tag_by_id(tag_id, db)
     if not tag:
         raise HTTPException(status_code=404, detail="Tag not found")
@@ -32,7 +32,7 @@ def get_tag(tag_id: int, db: Session = Depends(get_db)) -> TagResponse:
 
 
 @router.patch("/{tag_id}", response_model=TagResponse)
-def update_tag_route(tag_id: int, input: TagUpdate, db: Session = Depends(get_db)) -> TagResponse:
+def update_tag_route(tag_id: str, input: TagUpdate, db: Session = Depends(get_db)) -> TagResponse:
     tag = update_tag(tag_id, input, db)
     if not tag:
         raise HTTPException(status_code=404, detail="Tag not found")
@@ -40,6 +40,6 @@ def update_tag_route(tag_id: int, input: TagUpdate, db: Session = Depends(get_db
 
 
 @router.delete("/{tag_id}", status_code=204)
-def delete_tag_route(tag_id: int, db: Session = Depends(get_db)):
+def delete_tag_route(tag_id: str, db: Session = Depends(get_db)):
     if not delete_tag(tag_id, db):
         raise HTTPException(status_code=404, detail="Tag not found")

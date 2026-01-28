@@ -9,7 +9,7 @@ class ReviewLogBase(BaseModel):
 
 
 class ReviewLogCreate(ReviewLogBase):
-    card_id: int
+    card_id: str
 
 
 class ReviewLogUpdate(BaseModel):
@@ -19,7 +19,7 @@ class ReviewLogUpdate(BaseModel):
 
 
 class ReviewLogResponse(ReviewLogBase):
-    id: int
-    card_id: int
-    
+    id: str
+    card_id: str
+
     model_config = ConfigDict(from_attributes=True)

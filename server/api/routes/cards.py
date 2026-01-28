@@ -1,25 +1,31 @@
 from fastapi import APIRouter, Response, Depends, HTTPException
 from sqlalchemy.orm import Session
-from database.schemas.card import CardCreate, CardUpdate, CardResponse
+from database.schemas.card import CardCreateFromContent, CardCreateFromNote, CardUpdate, CardResponse
 from database import get_db
 from services.card_service import (
-    create_card_from_single_word, 
+    create_card_AI_generated, 
     create_card_from_content, 
+    create_card_from_note,
     delete_card, 
+    update_card,
     get_all_cards as get_all_cards_from_db
 )
 
 router = APIRouter(prefix="/cards", tags=["cards"])
 
 @router.post("/single_word", response_model=CardResponse, status_code=201)
-async def create_card(input: str, db: Session = Depends(get_db)) -> CardResponse:
-    return create_card_from_single_word(input, db)
+async def create_card_ai_route(input: str, db: Session = Depends(get_db)) -> CardResponse:
+    return create_card_AI_generated(input, db)
 
 
 @router.post("/all_content", response_model=CardResponse, status_code=201)
-async def create_card(input: CardCreate, db: Session = Depends(get_db)) -> CardResponse:
+async def create_card_from_content_route(input: CardCreateFromContent, db: Session = Depends(get_db)) -> CardResponse:
     return create_card_from_content(input, db)
 
+
+@router.post("/notes/{note_id}", response_model=CardResponse, status_code=201)
+async def create_card_from_note_route(input: CardCreateFromNote, db: Session = Depends(get_db)) -> CardResponse:
+    return create_card_from_note(input, db)
 
 @router.get("/", response_model=list[CardResponse])
 def get_all_cards(db: Session = Depends(get_db)) -> list[CardResponse]:
@@ -27,7 +33,7 @@ def get_all_cards(db: Session = Depends(get_db)) -> list[CardResponse]:
 
 
 @router.patch("/{card_id}", response_model=CardResponse)
-async def update_card(input: CardUpdate, db: Session = Depends(get_db)) -> CardResponse:
+async def update_card_route(input: CardUpdate, db: Session = Depends(get_db)) -> CardResponse:
     card = update_card(input, db)
     if not card:
         raise HTTPException(status_code=404, detail="Card not found")
@@ -35,6 +41,6 @@ async def update_card(input: CardUpdate, db: Session = Depends(get_db)) -> CardR
 
 
 @router.delete("/{card_id}", status_code=204)
-def delete(card_id: int, db: Session = Depends(get_db)):
+def delete_card_route(card_id: str, db: Session = Depends(get_db)):
     if not delete_card(card_id, db):
         raise HTTPException(404, detail="Card not found")
