@@ -1,56 +1,106 @@
 import { useState } from 'react'
+import {
+  Box,
+  CircularProgress,
+  Grid,
+  Modal,
+  Paper,
+  Typography,
+  Button
+} from '@mui/material'
 import Deck from './Deck'
-import styles from '../style/DeckList.module.css'
 import { useGetDecksQuery } from '../store/api/decksApi'
-import type { DeckType } from '../types/deck'
+import { useGetCardsFromDeckQuery } from '../store/api/cardsApi'
+import Card from './Card'
 
 export default function DeckList() {
-  const { data: decks, isLoading, error} = useGetDecksQuery();
-  const [selectedDeck, setSelectedDeck] = useState<DeckType | null>(null)
+  const { data: decks, isLoading, error } = useGetDecksQuery()
+  const [selectedDeck, setSelectedDeck] = useState<string | null>(null)
+  const { data: cards } = useGetCardsFromDeckQuery(selectedDeck!, { skip: !selectedDeck })
+  const [currentCardIndex, setCurrentCardIndex] = useState(0)
 
-  if (isLoading) return <div className={styles.loading}>Loading</div>
-  if (error) return <div>Error loading decks</div>
+  if (isLoading) {
+    return (
+      <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '50vh' }}>
+        <CircularProgress color="primary" />
+      </Box>
+    )
+  }
+
+  const handleNextCard = () => {
+    if (cards?.length && currentCardIndex < cards.length - 1) {
+      setCurrentCardIndex((prevIndex) => (prevIndex + 1));
+    }
+    else {
+      setSelectedDeck(null);
+      setCurrentCardIndex(0);
+    }
+  };
+
+  if (error) {
+    return (
+      <Paper
+        sx={{
+          maxWidth: 1200,
+          mx: 'auto',
+          p: 4,
+          borderLeft: 4,
+          borderColor: 'error.main',
+        }}
+      >
+        <Typography color="error">Error loading decks</Typography>
+      </Paper>
+    )
+  }
 
   return (
-    <div className={styles.container}>
-      <div className={styles.header}>
-        <h1 className={styles.title}>Mes Decks</h1>
-        <p className={styles.subtitle}>Sélectionnez un deck pour commencer</p>
-      </div>
-
-      {error && <div className={styles.error}>{error}</div>}
-
+    <Box>
       {decks?.length === 0 ? (
-        <div className={styles.empty}>
-          <p>No decks available</p>
-          <p className={styles.emptySubtext}>Create a new deck to start</p>
-        </div>
+        <Paper sx={{ maxWidth: 1200, mx: 'auto', p: 4, textAlign: 'center' }}>
+          <Typography variant="h3" color="text.secondary">
+            No decks available
+          </Typography>
+          <Typography variant="body2" color="text.disabled" sx={{ mt: 1 }}>
+            Create a new deck to start
+          </Typography>
+        </Paper>
       ) : (
-        <div className={styles.deckGrid}>
+        <Grid container spacing={2.5} sx={{ maxWidth: 1200, mx: 'auto' }}>
           {decks?.map((deck) => (
-            <Deck
-              key={deck.id}
-              deck={deck}
-              onSelect={setSelectedDeck}
-            />
+            <Grid size={{ xs: 12, sm: 6, md: 4 }} key={deck.id}>
+              <Deck deck={deck} onSelect={() => setSelectedDeck(deck.id)} />
+            </Grid>
           ))}
-        </div>
+        </Grid>
       )}
 
-      {selectedDeck && (
-        <div className={styles.selectedDeck}>
-          <div className={styles.selectedContent}>
-            <h2>Deck sélectionné: {selectedDeck.name}</h2>
-            <p>Nombre de cartes: À implémenter</p>
-            <button 
-              className={styles.closeButton}
-              onClick={() => setSelectedDeck(null)}
-            >
-              Fermer
-            </button>
-          </div>
-        </div>
-      )}
-    </div>
+      <Modal
+        open={!!selectedDeck}
+        onClose={() => setSelectedDeck(null)}
+        sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
+      >
+        <Paper
+          sx={{
+            maxWidth: 500,
+            width: '90%',
+            p: 4,
+            outline: 'none',
+          }}
+        >
+          {cards?.[0] ? (
+            <>
+              <Card card={cards[currentCardIndex]} />
+              <Button variant="outlined" onClick={handleNextCard}>
+                Next Card
+              </Button>
+            </>
+          ) : (
+            <Typography color="text.secondary" textAlign="center">
+              No cards available
+            </Typography>
+          )}
+        </Paper>
+      </Modal>
+    </Box>
   )
 }

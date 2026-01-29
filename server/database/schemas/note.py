@@ -1,4 +1,5 @@
 from pydantic import BaseModel, ConfigDict
+from database.schemas.deck import DeckResponse
 
 class NoteContent(BaseModel):
     front: str
@@ -26,5 +27,6 @@ class NoteUpdate(BaseModel):
 class NoteResponse(NoteBase):
     id: str
     deck_id: str
+    deck: DeckResponse
 
     model_config = ConfigDict(from_attributes=True)

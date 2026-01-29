@@ -3,8 +3,8 @@ import type { CardType, CreateCardFromContentType, CreateCardFromNoteType, Updat
 
 export const cardsApi = apiSlice.injectEndpoints({
     endpoints: (builder) => ({
-        getCards: builder.query<CardType[], void>({
-            query: () => "/cards",
+        getCardsFromDeck: builder.query<CardType[], string>({
+            query: (deck_id) => `/cards/deck/${deck_id}`,
             providesTags: ["Cards"],
         }),
         createCardFromSingleWord: builder.mutation<CardType, string>({
@@ -48,7 +48,7 @@ export const cardsApi = apiSlice.injectEndpoints({
 });
 
 export const {
-    useGetCardsQuery,
+    useGetCardsFromDeckQuery,
     useCreateCardFromSingleWordMutation,
     useCreateCardFromContentMutation,
     useUpdateCardMutation,

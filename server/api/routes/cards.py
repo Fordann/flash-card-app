@@ -8,7 +8,7 @@ from services.card_service import (
     create_card_from_note,
     delete_card, 
     update_card,
-    get_all_cards as get_all_cards_from_db
+    get_all_cards_from_deck
 )
 
 router = APIRouter(prefix="/cards", tags=["cards"])
@@ -27,9 +27,9 @@ async def create_card_from_content_route(input: CardCreateFromContent, db: Sessi
 async def create_card_from_note_route(input: CardCreateFromNote, db: Session = Depends(get_db)) -> CardResponse:
     return create_card_from_note(input, db)
 
-@router.get("/", response_model=list[CardResponse])
-def get_all_cards(db: Session = Depends(get_db)) -> list[CardResponse]:
-    return get_all_cards_from_db(db)
+@router.get("/deck/{deck_id}", response_model=list[CardResponse])
+def get_all_cards_from_deck_route(deck_id: str, db: Session = Depends(get_db)) -> list[CardResponse]:
+    return get_all_cards_from_deck(deck_id, db)
 
 
 @router.patch("/{card_id}", response_model=CardResponse)

@@ -60,3 +60,67 @@ def cloze_prompt(word: str):
             - Register: specify one (neutral / formal / informal / academic).
             - Do not include any text outside the JSON."""
 }
+
+def prompt_to_generate_deck_from_theme(input_prompt: dict):
+    return f"""
+        # ADAPTIVE FLASHCARD SYSTEM
+
+        ## Role
+        Expert in Anki pedagogical engineering.
+
+        ## Inputs
+        - Context: {input_prompt['context']}
+        - Objective: {input_prompt['objective']}
+        - Count: {input_prompt['count']}
+
+        ---
+
+        ## INSTRUCTIONS
+
+        1. **Scale**: Create 5 mastery levels adapted to the subject
+        2. **Profile**: Analyze the context → deduce current level (1-5)
+        3. **Objective**: Analyze the objective → deduce target level (1-5)
+        4. **Deck**: Generate {input_prompt['count']} cards
+        - 25% current level (consolidation)
+        - 75% target level (learning)
+
+        ## Card rules
+        - Answer: max 8 words, no parentheses
+        - Verifiable facts only
+        - 1 card = 1 piece of information (atomicity)
+        - Vary formats: Where..., True or False, Complete..., What...
+
+        ---
+
+        ## OUTPUT
+
+        Valid JSON only, no text before or after:
+        ```json
+        {{
+        "meta": {{
+            "name": "string",
+            "description": "string",
+            "context": "string",
+            "objective": "string"
+        }},
+        "scale": [
+            {{ "level": 1, "label": "string", "description": "string" }},
+            {{ "level": 2, "label": "string", "description": "string" }},
+            {{ "level": 3, "label": "string", "description": "string" }},
+            {{ "level": 4, "label": "string", "description": "string" }},
+            {{ "level": 5, "label": "string", "description": "string" }}
+        ],
+        "profile": {{
+            "current_level": 1-5,
+            "justification": "string"
+        }},
+        "objective": {{
+            "target_level": 1-5,
+            "justification": "string"
+        }},
+        "deck": [
+            {{ "question": "string", "answer": "string" }}
+        ]
+        }}
+        ```
+    """

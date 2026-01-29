@@ -1,7 +1,7 @@
 
 
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 from database.models.Card import Card
 from database.schemas.card import CardCreateFromNote, CardUpdate, CardResponse, CardCreateFromContent
 from ai.claude import create_card_AI_generated
@@ -53,9 +53,15 @@ def create_card_from_content(input: CardCreateFromContent, db: Session) -> Card:
     db.refresh(card)
     return card
 
-def get_all_cards(db: Session) -> list[CardResponse]:
-    stmt = select(Card)
+def get_all_cards_from_deck(deck_id: str, db: Session) -> list[CardResponse]:
+    stmt = (
+        select(Card)
+        .join(Note)
+        .options(joinedload(Card.note).joinedload(Note.deck))
+        .where(Note.deck_id == deck_id)
+    )
     cards = db.scalars(stmt).all()
+
     return [CardResponse.model_validate(card) for card in cards]
 
 def update_card(card_id: str, input: CardUpdate, db: Session) -> Card:

@@ -1,5 +1,5 @@
 import { apiSlice } from "./apiSlice";
-import type { DeckType, CreateDeckType, UpdateDeckType } from "../../types/deck";
+import type { DeckType, CreateDeckType, CreateDeckFromPromptType, UpdateDeckType } from "../../types/deck";
 
 export const decksApi = apiSlice.injectEndpoints({
     endpoints: (builder) => ({
@@ -20,6 +20,14 @@ export const decksApi = apiSlice.injectEndpoints({
                 url: '/decks',
                 method: 'POST',
                 body: deck
+            }),
+            invalidatesTags: ['Decks'],
+        }),
+        createDeckFromPrompt: builder.mutation<DeckType, CreateDeckFromPromptType>({
+            query: (content) => ({
+                url: '/decks/prompt',
+                method: 'POST',
+                body: content
             }),
             invalidatesTags: ['Decks'],
         }),
@@ -52,6 +60,7 @@ export const {
     useGetUserDecksQuery,
     useGetDeckQuery,
     useCreateDeckMutation,
+    useCreateDeckFromPromptMutation,
     useUpdateDeckMutation,
     useDeleteDeckMutation,
 } = decksApi;

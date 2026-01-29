@@ -1,5 +1,5 @@
-import { type NoteContent } from "./note";
-
+import { type NoteType, type NoteContent } from "./note";
+import { type DeckType } from "./deck";
 export type CardDirection = "F_TO_B" | "B_TO_F";
 
 export type CardStatus = "NEW" | "LEARNING" | "REVIEW" | "LAPSED";
@@ -7,7 +7,9 @@ export type CardStatus = "NEW" | "LEARNING" | "REVIEW" | "LAPSED";
 export interface CardType {
     id: string,
     note_id: string,
+    note: NoteType,
     deck_id: string,
+    deck: DeckType,
     //user_id: string,
     direction: CardDirection,
     status: CardStatus,

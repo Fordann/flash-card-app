@@ -1,7 +1,10 @@
+import type { DeckType } from "./deck";
+
 export interface NoteType {
     id: string,
     deck_id: string,
-    content: Record<string, unknown>,
+    deck: DeckType,
+    content: NoteContent,
     hint?: string,
     media_url_front?: string,
     media_url_back?: string,

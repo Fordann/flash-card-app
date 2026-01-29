@@ -12,9 +12,15 @@ class DeckCreate(DeckBase):
     pass
 
 
+class DeckCreateFromPrompt(BaseModel):
+    prompt: str
+    currentKnowledge: str
+    objectiveLevel: str
+    
+
 class DeckUpdate(BaseModel):
     name: str | None = None
-    description: str | None = None
+    prompt: str | None = None
     is_public: bool | None = None
 
 

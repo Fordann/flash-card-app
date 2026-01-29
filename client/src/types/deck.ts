@@ -11,6 +11,12 @@ export interface CreateDeckType {
     description: string,
 }
 
+export interface CreateDeckFromPromptType {
+    prompt: string,
+    currentKnowledge: string,
+    objectiveLevel: string,
+}
+
 export interface UpdateDeckType {
     name?: string,
     description?: string,

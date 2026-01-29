@@ -1,6 +1,6 @@
 from pydantic import BaseModel, ConfigDict
 from database.enums import DirectionEnum, StatusEnum
-from database.schemas.note import NoteContent
+from database.schemas.note import NoteContent, NoteResponse
 
 class CardBase(BaseModel):
     direction: DirectionEnum = DirectionEnum.F_TO_B
@@ -24,7 +24,7 @@ class CardUpdate(BaseModel):
 
 class CardResponse(CardBase):
     id: str
-    note_id: str
+    note: NoteResponse
     #user_id: str
 
     model_config = ConfigDict(from_attributes=True)

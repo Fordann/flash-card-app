@@ -1,6 +1,6 @@
-import { useState } from 'react'
-import styles from '../style/Deck.module.css'
+import { Box, Card, CardContent, Typography } from '@mui/material'
 import type { DeckType } from '../types/deck'
+import { useGetCardsFromDeckQuery } from '../store/api'
 
 interface DeckProps {
   deck: DeckType
@@ -8,34 +8,41 @@ interface DeckProps {
 }
 
 export default function Deck({ deck, onSelect }: DeckProps) {
-  const [isHovered, setIsHovered] = useState(false)
+  const { data: cards } = useGetCardsFromDeckQuery(deck.id)
 
   return (
-    <div
-      className={`${styles.deckCard} ${isHovered ? styles.hovered : ''}`}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+    <Card
       onClick={() => onSelect?.(deck)}
+      sx={{
+        cursor: 'pointer',
+        border: 2,
+        borderColor: 'transparent',
+        transition: 'all 0.3s ease',
+        '&:hover': {
+          borderColor: 'primary.main',
+          transform: 'translateY(-2px)',
+        },
+      }}
     >
-      <div className={styles.deckHeader}>
-        <h3 className={styles.deckTitle}>{deck.name}</h3>
-        <span className={`${styles.badge} ${deck.is_public ? styles.public : styles.private}`}>
-          {deck.is_public ? 'Public' : 'Privé'}
-        </span>
-      </div>
+      <CardContent sx={{ p: 2 }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1.5 }}>
+          <Typography variant="h3" sx={{ flex: 1 }}>
+            {deck.name}
+          </Typography>
+        </Box>
 
-      {deck.description && (
-        <p className={styles.deckDescription}>{deck.description}</p>
-      )}
-
-      <div className={styles.deckFooter}>
-        <span className={styles.deckId}>ID: {deck.id}</span>
-        {isHovered && onSelect && (
-          <button className={styles.selectButton}>
-            Sélectionner
-          </button>
+        {deck.description && (
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5, lineHeight: 1.5 }}>
+            {deck.description}
+          </Typography>
         )}
-      </div>
-    </div>
+
+        {cards && (
+          <Typography variant="body2" color="text.disabled">
+            {cards.length} {cards.length === 1 ? 'carte' : 'cartes'}
+          </Typography>
+        )}
+      </CardContent>
+    </Card>
   )
 }

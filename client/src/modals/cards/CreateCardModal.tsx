@@ -7,7 +7,9 @@ import {
   DialogActions,
   TextField,
   Stack,
+  CircularProgress,
 } from '@mui/material';
+import { Add as AddIcon } from '@mui/icons-material';
 import { useCreateCardFromContentMutation } from '../../store/api';
 
 interface NoteContent {
@@ -16,11 +18,11 @@ interface NoteContent {
 }
 
 interface CreateCardModalProps {
-  deckId?: string;
+  deckId: string;
   onSuccess?: () => void;
 }
 
-const CreateCardModal = ({ deckId = "d7fc78f0-224e-4d9c-9294-10c3d59601b5", onSuccess }: CreateCardModalProps) => {
+const CreateCardModal = ({ deckId, onSuccess }: CreateCardModalProps) => {
   const [open, setOpen] = useState(false);
   const [content, setContent] = useState<NoteContent>({ front: '', back: '' });
   const [createCard, { isLoading }] = useCreateCardFromContentMutation();
@@ -48,7 +50,7 @@ const CreateCardModal = ({ deckId = "d7fc78f0-224e-4d9c-9294-10c3d59601b5", onSu
 
   return (
     <>
-      <Button variant="contained" onClick={handleOpen}>
+      <Button variant="contained" color="primary" startIcon={<AddIcon />} onClick={handleOpen}>
         New Card
       </Button>
 
@@ -61,6 +63,8 @@ const CreateCardModal = ({ deckId = "d7fc78f0-224e-4d9c-9294-10c3d59601b5", onSu
               placeholder="Word or question"
               fullWidth
               autoFocus
+              multiline
+              rows={2}
               value={content.front}
               onChange={(e) => setContent({ ...content, front: e.target.value })}
             />
@@ -75,12 +79,16 @@ const CreateCardModal = ({ deckId = "d7fc78f0-224e-4d9c-9294-10c3d59601b5", onSu
             />
           </Stack>
         </DialogContent>
-        <DialogActions>
-          <Button onClick={handleClose}>Cancel</Button>
+        <DialogActions sx={{ px: 3, pb: 2 }}>
+          <Button onClick={handleClose} color="inherit">
+            Cancel
+          </Button>
           <Button
             onClick={handleSubmit}
             variant="contained"
+            color="primary"
             disabled={!isValid || isLoading}
+            startIcon={isLoading ? <CircularProgress size={16} color="inherit" /> : null}
           >
             {isLoading ? 'Creating...' : 'Create'}
           </Button>

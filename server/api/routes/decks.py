@@ -1,9 +1,10 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from database.schemas.deck import DeckCreate, DeckUpdate, DeckResponse
+from database.schemas.deck import DeckCreate, DeckCreateFromPrompt, DeckUpdate, DeckResponse
 from database import get_db
 from services.deck_service import (
-    create_deck,
+    create_empty_deck,
+    create_deck_from_prompt,
     get_deck_by_id,
     get_all_decks,
     #get_user_decks,
@@ -14,8 +15,14 @@ from services.deck_service import (
 router = APIRouter(prefix="/decks", tags=["decks"])
 
 @router.post("/", response_model=DeckResponse, status_code=201)
-def create_deck_route(input: DeckCreate, db: Session = Depends(get_db)) -> DeckResponse:
-    deck = create_deck(input, db)
+def create_empty_deck_route(input: DeckCreate, db: Session = Depends(get_db)) -> DeckResponse:
+    deck = create_empty_deck(input, db)
+    return DeckResponse.model_validate(deck)
+
+
+@router.post("/prompt", response_model=DeckResponse, status_code=201)
+def create_deck_from_prompt_route(input: DeckCreateFromPrompt, db: Session = Depends(get_db)) -> DeckResponse:
+    deck = create_deck_from_prompt(input, db)
     return DeckResponse.model_validate(deck)
 
 
