@@ -6,3 +6,5 @@ export * from "./progressApi";
 export * from "./reviewLogsApi";
 export * from "./tagsApi";
 export * from "./usersApi";
+export * from "./scheduleApi";
+export * from "./pdfApi";

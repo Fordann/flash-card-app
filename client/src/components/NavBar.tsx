@@ -22,6 +22,7 @@ import {
   Download as ImportIcon,
   Delete as TrashIcon,
   ChevronRight as ChevronRightIcon,
+  CalendarMonth as ScheduleIcon,
 } from '@mui/icons-material';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { ROUTES } from '../config/routes';
@@ -38,6 +39,7 @@ const NavBar = () => {
     { text: 'Dashboard', icon: <DashboardIcon />, path: ROUTES.DASHBOARD },
     { text: 'Due today', icon: <InboxIcon />, path: ROUTES.DUE_TODAY },
     { text: 'New cards', icon: <NewCardsIcon />, path: ROUTES.NEW_CARD },
+    { text: 'Schedule', icon: <ScheduleIcon />, path: ROUTES.SCHEDULE },
     { text: 'Settings', icon: <SettingsIcon />, path: ROUTES.SETTINGS },
   ];
 

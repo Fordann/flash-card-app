@@ -11,6 +11,8 @@ import FlashCards from './pages/Deck/FlashCards';
 import Notes from './pages/Deck/Notes';
 import NewDeck from './pages/Deck/NewDeck';
 import NotFound from './pages/NotFound';
+import Schedule from './pages/Schedule';
+import PdfViewer from './pages/PdfViewer';
 
 export const router = createBrowserRouter([
   {
@@ -57,6 +59,14 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.TRASH,
         element: <Trash />,
+      },
+      {
+        path: ROUTES.SCHEDULE,
+        element: <Schedule />,
+      },
+      {
+        path: '/pdf/:id',
+        element: <PdfViewer />,
       },
     ],
   },

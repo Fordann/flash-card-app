@@ -10,6 +10,8 @@ export const ROUTES = {
   },
   IMPORT: '/import',
   TRASH: '/trash',
+  SCHEDULE: '/schedule',
+  PDF_VIEWER: (id: string) => `/pdf/${id}`,
 } as const;
 
 // Type helper to ensure type safety

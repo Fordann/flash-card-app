@@ -6,6 +6,8 @@ from database.models.Progress import Progress
 from database.models.ReviewLog import ReviewLog
 from database.models.Tag import Tag
 from database.models.CardTag import card_tag_association_table
+from database.models.Pdf import Pdf
+from database.models.Schedule import Schedule
 
 __all__ = [
     "User",
@@ -16,4 +18,6 @@ __all__ = [
     "ReviewLog",
     "Tag",
     "card_tag_association_table",
+    "Pdf",
+    "Schedule",
 ]

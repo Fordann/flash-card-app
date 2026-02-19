@@ -7,6 +7,8 @@ from api.routes.notes import router as notes_router
 from api.routes.tags import router as tags_router
 from api.routes.progress import router as progress_router
 from api.routes.review_logs import router as review_logs_router
+from api.routes.schedule import router as schedule_router
+from api.routes.pdfs import router as pdfs_router
 
 app = FastAPI()
 
@@ -26,6 +28,8 @@ api_router.include_router(cards_router)
 api_router.include_router(tags_router)
 api_router.include_router(progress_router)
 api_router.include_router(review_logs_router)
+api_router.include_router(schedule_router)
+api_router.include_router(pdfs_router)
 
 app.include_router(api_router)
 
